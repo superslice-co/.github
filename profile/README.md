@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://superslice.co/?ref=github-org-readme"><img src="banner.png" alt="Superslice: instant print quotes from the real slicer" width="100%"></a>
+  <a href="https://superslice.co/?ref=github-org-readme"><img src="banner.png" alt="Superslice: instant 3D print quotes from the real slicer" width="100%"></a>
 </p>
 
-<h3 align="center">Price a 3D print before anyone opens a slicer.</h3>
+<h3 align="center">Instant 3D print quotes from the real slicer.</h3>
 
 <p align="center">
-Send a model, get back the print time, the filament and your price, worked out by the real Bambu Studio, Creality Print, ElegooSlicer or PrusaSlicer engine.<br>
-The API is closed. The libraries, examples and docs we build on top of it are open, and they are all here.
+Superslice is a slicing API for 3D print quotes: send a model and get print time, filament use and a price from the real Bambu Studio, PrusaSlicer, Creality Print or ElegooSlicer engine.<br>
+The API is a hosted service. The libraries and docs we build on top of it are open source, and they are all here.
 </p>
 
 <p align="center">
@@ -43,7 +43,6 @@ None are on the package registries yet, so each installs from GitHub.
 | Repo | What it is |
 |---|---|
 | [superslice-docs](https://github.com/superslice-co/superslice-docs) | The docs at docs.superslice.co |
-| [superslice-examples](https://github.com/superslice-co/superslice-examples) | Callback receivers in Node.js, Python, PHP and Go |
 | [superslice-legacy](https://github.com/superslice-co/superslice-legacy) | Where it started: a PrusaSlicer estimation API, MIT |
 
 Questions or a slice that looks wrong: [hello@superslice.co](mailto:hello@superslice.co).
