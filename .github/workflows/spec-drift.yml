@@ -1,0 +1,50 @@
+name: spec-drift
+# Called by each SDK repo. Compares the live API spec with the copy the SDK was last updated against
+# (.github/openapi.json in the caller). Wording changes are ignored; any change to paths, parameters,
+# schemas or status codes fails the run and opens (or refreshes) an "API spec drift" issue.
+# Fix: update the SDK, then replace .github/openapi.json with the live spec. The issue closes on the next green run.
+on:
+  workflow_call:
+
+jobs:
+  drift:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with the live spec
+        id: diff
+        run: |
+          shape='del(.info, .servers) | walk(if type == "object" then with_entries(select((.key == "description" or .key == "summary" or .key == "example" or .key == "examples") | not)) else . end)'
+          curl -fsS https://api.superslice.co/openapi.json -o live.json
+          if diff -u <(jq -S "$shape" .github/openapi.json) <(jq -S "$shape" live.json) > drift.diff; then
+            echo "drift=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "drift=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open or refresh the drift issue
+        if: steps.diff.outputs.drift == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "The live API spec changed since this SDK was last updated. Update the SDK, then replace \`.github/openapi.json\` with https://api.superslice.co/openapi.json."
+            echo
+            echo '```diff'
+            head -c 60000 drift.diff
+            echo '```'
+          } > body.md
+          issue=$(gh issue list --state open --search 'in:title "API spec drift"' --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then gh issue edit "$issue" --body-file body.md; else gh issue create --title "API spec drift" --body-file body.md; fi
+          echo "::error::SDK is behind the live API spec. See the API spec drift issue."
+          exit 1
+      - name: Close the drift issue
+        if: steps.diff.outputs.drift == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --state open --search 'in:title "API spec drift"' --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "SDK matches the live API spec again."
+          done
