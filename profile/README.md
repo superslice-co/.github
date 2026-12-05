@@ -27,16 +27,16 @@ curl https://api.superslice.co/v1/slices \
 
 | Language | Repo | Install |
 |---|---|---|
-| Node.js | [superslice-node](https://github.com/superslice-co/superslice-node) | `npm install github:superslice-co/superslice-node` |
-| Python | [superslice-python](https://github.com/superslice-co/superslice-python) | `pip install "git+https://github.com/superslice-co/superslice-python.git"` |
-| Go | [superslice-go](https://github.com/superslice-co/superslice-go) | `go get github.com/superslice-co/superslice-go@v0.1.0` |
-| PHP | [superslice-php](https://github.com/superslice-co/superslice-php) | composer, see the README |
-| Ruby | [superslice-ruby](https://github.com/superslice-co/superslice-ruby) | `gem "superslice", git: "…/superslice-ruby.git"` |
-| .NET | [superslice-dotnet](https://github.com/superslice-co/superslice-dotnet) | project reference, see the README |
-| Java | [superslice-java](https://github.com/superslice-co/superslice-java) | Maven, see the README |
-| Rust | [superslice-rust](https://github.com/superslice-co/superslice-rust) | `cargo add --git https://github.com/superslice-co/superslice-rust` |
+| Node.js | [superslice-node](https://github.com/superslice-co/superslice-node) | `npm install @superslice-co/node` |
+| Python | [superslice-python](https://github.com/superslice-co/superslice-python) | `pip install superslice` |
+| Go | [superslice-go](https://github.com/superslice-co/superslice-go) | `go get github.com/superslice-co/superslice-go` |
+| PHP | [superslice-php](https://github.com/superslice-co/superslice-php) | `composer require superslice-co/superslice-php` |
+| Ruby | [superslice-ruby](https://github.com/superslice-co/superslice-ruby) | `gem install superslice` |
+| .NET | [superslice-dotnet](https://github.com/superslice-co/superslice-dotnet) | `dotnet add package Superslice` |
+| Java | [superslice-java](https://github.com/superslice-co/superslice-java) | `co.superslice:superslice-java:1.1.0` |
+| Rust | [superslice-rust](https://github.com/superslice-co/superslice-rust) | `cargo add superslice-sdk` |
 
-None are on the package registries yet, so each installs from GitHub.
+All eight share one version number, the API version they cover.
 
 ### More
 
