@@ -43,6 +43,8 @@ All eight share one version number, the API version they cover.
 | Repo | What it is |
 |---|---|
 | [superslice-docs](https://github.com/superslice-co/superslice-docs) | The docs at docs.superslice.co |
+| [superslice-skills](https://github.com/superslice-co/superslice-skills) | Agent skill and Claude Code plugin that teach your coding agent the API |
+| [superslice-mcp](https://github.com/superslice-co/superslice-mcp) | MCP server: docs search, catalogue names and the whole API from your coding agent |
 | [superslice-legacy](https://github.com/superslice-co/superslice-legacy) | Where it started: a PrusaSlicer estimation API, MIT |
 
 Questions or a slice that looks wrong: [hello@superslice.co](mailto:hello@superslice.co).
